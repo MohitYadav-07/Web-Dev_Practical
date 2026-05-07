@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { useContext } from "react";
+import { ThemeContext } from "./ThemeContext";
 
 function App() {
+  const { darkTheme, toggleTheme } =
+    useContext(ThemeContext);
+
+  const styles = {
+    backgroundColor: darkTheme ? "black" : "white",
+    color: darkTheme ? "white" : "black",
+    height: "100vh",
+    textAlign: "center",
+    paddingTop: "50px",
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles}>
+      <h1>
+        {darkTheme ? "Dark Theme" : "Light Theme"}
+      </h1>
+
+      <button onClick={toggleTheme}>
+        Toggle Theme
+      </button>
     </div>
   );
 }
